@@ -16,4 +16,6 @@
     <string name="progress_title">Evolução</string>
     <string name="coach_title">Coach</string>
     <string name="feature_unavailable">Esta área ainda não está disponível.</string>
+
+    <string name="loading">Carregando</string>
 </resources>

@@ -14,7 +14,7 @@ fun RunCoachBottomBar(
     currentRoute: String?,
     onNavigate: (TopLevelDestination) -> Unit,
 ) {
-    NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest) {
+    NavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
         TopLevelDestination.entries.forEach { destination ->
             NavigationBarItem(
                 selected = currentRoute == destination.route,

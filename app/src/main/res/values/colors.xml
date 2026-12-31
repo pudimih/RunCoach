@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Apenas cores usadas fora do Compose (janela inicial e ícone). As demais ficam em Color.kt. -->
+<!-- Apenas cores usadas fora do Compose (janela inicial e ícone). As demais ficam em Color.kt, que precisa ter os mesmos valores. -->
 <resources>
     <color name="off_white">#FAFAF7</color>
-    <color name="brand_green">#1B7A4B</color>
+    <color name="brand_green">#2F7651</color>
 </resources>

@@ -2,7 +2,7 @@
 
 Aplicativo Android de assistência e acompanhamento de treinos de corrida.
 
-**Estado atual:** etapa 01, fundação técnica. As áreas Plano, Correr, Evolução e Coach existem só como destinos de navegação.
+**Estado atual:** etapa 02, design system. As áreas Plano, Correr, Evolução e Coach existem só como destinos de navegação.
 
 ## Requisitos
 
@@ -31,6 +31,8 @@ Módulo único `:app`, pacote `com.runcoach.app`:
 - `services`: contratos de serviços auxiliares do Android
 - `ai`: contrato para provedores de IA
 - `di`: criação manual das dependências
+
+O design system fica em `presentation/theme` (cores, tipografia, formas e espaçamentos) e `presentation/components`. Cada componente tem um `@Preview`. Componentes usam os papéis de `MaterialTheme`, nunca cores fixas.
 
 Os esquemas do banco ficam em `app/schemas` e devem ser versionados.
 

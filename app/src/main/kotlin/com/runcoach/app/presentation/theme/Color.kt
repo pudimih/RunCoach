@@ -1,52 +1,34 @@
 package com.runcoach.app.presentation.theme
 
-import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
 
-private val Green = Color(0xFF1B7A4B)
-private val GreenDark = Color(0xFF0B4A2C)
-private val GreenSoft = Color(0xFFDDF0E4)
+/**
+ * Paleta bruta do RunCoach. Os componentes não a usam diretamente: leem os papéis de
+ * `MaterialTheme.colorScheme`, definidos em ColorScheme.kt.
+ *
+ * [Green600] e [OffWhite] também existem em res/values/colors.xml, para o ícone e a janela inicial.
+ */
+internal object Palette {
+    val Green800 = Color(0xFF1D5237)
+    val Green600 = Color(0xFF2F7651)
+    val Green200 = Color(0xFFA9D0B8)
+    val Green100 = Color(0xFFE0EFE6)
 
-private val OffWhite = Color(0xFFFAFAF7)
-private val White = Color(0xFFFFFFFF)
-private val Neutral50 = Color(0xFFF5F5F1)
-private val Neutral100 = Color(0xFFF0F0EB)
-private val Neutral200 = Color(0xFFE8E9E3)
-private val Neutral300 = Color(0xFFDDDFD8)
-private val Neutral500 = Color(0xFF767B74)
-private val Neutral700 = Color(0xFF50554F)
-private val Neutral900 = Color(0xFF1A1D1A)
+    val Sage800 = Color(0xFF2C4A3A)
+    val Sage600 = Color(0xFF557F68)
+    val Sage100 = Color(0xFFE8F1EB)
 
-internal val RunCoachColors = lightColorScheme(
-    primary = Green,
-    onPrimary = White,
-    primaryContainer = GreenSoft,
-    onPrimaryContainer = GreenDark,
-    inversePrimary = Color(0xFF8AD6AA),
-    secondary = Neutral700,
-    onSecondary = White,
-    secondaryContainer = GreenSoft,
-    onSecondaryContainer = GreenDark,
-    tertiary = GreenDark,
-    onTertiary = White,
-    tertiaryContainer = Neutral200,
-    onTertiaryContainer = Neutral900,
-    background = OffWhite,
-    onBackground = Neutral900,
-    surface = OffWhite,
-    onSurface = Neutral900,
-    surfaceVariant = Neutral200,
-    onSurfaceVariant = Neutral700,
-    surfaceTint = Green,
-    inverseSurface = Neutral900,
-    inverseOnSurface = OffWhite,
-    outline = Neutral500,
-    outlineVariant = Neutral300,
-    surfaceBright = OffWhite,
-    surfaceDim = Neutral300,
-    surfaceContainerLowest = White,
-    surfaceContainerLow = Neutral50,
-    surfaceContainer = Neutral100,
-    surfaceContainerHigh = Neutral200,
-    surfaceContainerHighest = Neutral300,
-)
+    val White = Color(0xFFFFFFFF)
+    val OffWhite = Color(0xFFFAFAF7)
+    val Gray50 = Color(0xFFF6F7F5)
+    val Gray100 = Color(0xFFF1F2F0)
+    val Gray200 = Color(0xFFE9EBE8)
+    val Gray300 = Color(0xFFDFE2DF)
+    val Gray500 = Color(0xFF7D8481)
+    val Gray600 = Color(0xFF626966)
+    val Graphite = Color(0xFF262B29)
+
+    val Red800 = Color(0xFF7A2A25)
+    val Red600 = Color(0xFFB5473F)
+    val Red100 = Color(0xFFF8E6E3)
+}

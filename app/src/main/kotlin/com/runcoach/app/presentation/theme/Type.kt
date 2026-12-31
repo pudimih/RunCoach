@@ -26,11 +26,18 @@ private val Manrope = FontFamily(
 
 private fun TextStyle.manrope(weight: FontWeight) = copy(fontFamily = Manrope, fontWeight = weight)
 
+// Algarismos de largura fixa: o número não "dança" quando a métrica ou o cronômetro atualiza.
+private fun TextStyle.metric() = manrope(FontWeight.Bold).copy(fontFeatureSettings = "tnum")
+
+/**
+ * Papéis: `display*` para métricas, `headline*` para títulos de tela, `title*` para seções e
+ * cartões, `body*` para textos e `label*` para botões, chips e rótulos.
+ */
 internal val RunCoachTypography = with(Typography()) {
     copy(
-        displayLarge = displayLarge.manrope(FontWeight.Bold),
-        displayMedium = displayMedium.manrope(FontWeight.Bold),
-        displaySmall = displaySmall.manrope(FontWeight.Bold),
+        displayLarge = displayLarge.metric(),
+        displayMedium = displayMedium.metric(),
+        displaySmall = displaySmall.metric(),
         headlineLarge = headlineLarge.manrope(FontWeight.Bold),
         headlineMedium = headlineMedium.manrope(FontWeight.Bold),
         headlineSmall = headlineSmall.manrope(FontWeight.Bold),

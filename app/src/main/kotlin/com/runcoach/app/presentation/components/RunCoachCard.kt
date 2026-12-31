@@ -16,21 +16,35 @@ import androidx.compose.ui.unit.dp
 import com.runcoach.app.presentation.theme.RunCoachTheme
 import com.runcoach.app.presentation.theme.Spacing
 
+/** Superfície base dos cartões. Só é clicável quando [onClick] é informado. */
 @Composable
 fun RunCoachCard(
     modifier: Modifier = Modifier,
+    onClick: (() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    Surface(
-        modifier = modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.large,
-        color = MaterialTheme.colorScheme.surfaceContainerLowest,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-    ) {
+    val cardModifier = modifier.fillMaxWidth()
+    val shape = MaterialTheme.shapes.large
+    val color = MaterialTheme.colorScheme.surface
+    val border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+    val body = @Composable {
         Column(
             modifier = Modifier.padding(Spacing.md),
             verticalArrangement = Arrangement.spacedBy(Spacing.sm),
             content = content,
+        )
+    }
+
+    if (onClick == null) {
+        Surface(modifier = cardModifier, shape = shape, color = color, border = border, content = body)
+    } else {
+        Surface(
+            onClick = onClick,
+            modifier = cardModifier,
+            shape = shape,
+            color = color,
+            border = border,
+            content = body,
         )
     }
 }
