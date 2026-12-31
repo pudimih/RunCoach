@@ -5,11 +5,11 @@ import kotlin.time.Duration
 
 enum class WorkoutType { RUN, WALK, INTERVAL, REST }
 
-enum class StepKind { WARM_UP, RUN, WALK, COOL_DOWN }
+enum class StepKind { WARM_UP, RUN, WALK, REST, COOL_DOWN }
 
 data class WorkoutStep(val kind: StepKind, val duration: Duration)
 
-/** Treino agendado. O resultado da execução entra com a etapa do cronômetro. */
+/** Treino agendado. A execução dele é uma WorkoutSession. */
 data class Workout(
     val id: Long = 0,
     val title: String,

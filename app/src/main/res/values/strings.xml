@@ -29,6 +29,7 @@
     <string name="step_warm_up">Aquecimento</string>
     <string name="step_run">Corrida</string>
     <string name="step_walk">Caminhada</string>
+    <string name="step_rest">Descanso</string>
     <string name="step_cool_down">Desaquecimento</string>
 
     <string name="day_completed">concluído</string>
@@ -69,7 +70,47 @@
     <string name="running_steps">Etapas</string>
     <string name="running_steps_empty">Este treino não tem etapas definidas.</string>
     <string name="running_start">Iniciar corrida</string>
-    <string name="running_start_unavailable">O cronômetro ainda não está disponível.</string>
+
+    <string name="session_step">Etapa %1$d de %2$d</string>
+    <string name="session_step_remaining">Tempo restante da etapa</string>
+    <string name="session_next">Próxima: %1$s</string>
+    <string name="session_last_step">Última etapa</string>
+    <string name="session_overall">Progresso do treino</string>
+    <string name="session_overall_remaining">Faltam %1$s</string>
+    <string name="session_paused">Pausado</string>
+    <string name="session_pause">Pausar</string>
+    <string name="session_resume">Retomar</string>
+    <string name="session_cancel">Encerrar</string>
+    <string name="session_cancel_title">Encerrar o treino agora?</string>
+    <string name="session_cancel_text">Ele não será marcado como concluído e continuará no seu plano.</string>
+    <string name="session_cancel_dismiss">Continuar treino</string>
+    <string name="session_completed">Treino concluído</string>
+    <string name="session_done">Concluir</string>
+
+    <string name="notification_channel">Treino em andamento</string>
+    <string name="notification_preparing">Preparando treino</string>
+    <string name="notification_step">%1$s · %2$d de %3$d</string>
+    <string name="notification_paused">Pausado · faltam %1$s</string>
+
+    <string name="voice_started">Treino iniciado. %1$s</string>
+    <string name="voice_step">%1$s, %2$s.</string>
+    <string name="voice_ending">Em %1$s, %2$s.</string>
+    <string name="voice_ending_last">Faltam %1$s para terminar.</string>
+    <string name="voice_paused">Treino pausado.</string>
+    <string name="voice_resumed">Treino retomado.</string>
+    <string name="voice_completed">Treino concluído. Parabéns!</string>
+    <string name="voice_cancelled">Treino encerrado.</string>
+    <string name="voice_minutes_and_seconds">%1$s e %2$s</string>
+    <plurals name="voice_minutes">
+        <item quantity="one">%1$d minuto</item>
+        <item quantity="many">%1$d minutos</item>
+        <item quantity="other">%1$d minutos</item>
+    </plurals>
+    <plurals name="voice_seconds">
+        <item quantity="one">%1$d segundo</item>
+        <item quantity="many">%1$d segundos</item>
+        <item quantity="other">%1$d segundos</item>
+    </plurals>
 
     <string name="progress_title">Evolução</string>
     <string name="progress_empty_title">Sua evolução começa no primeiro treino</string>

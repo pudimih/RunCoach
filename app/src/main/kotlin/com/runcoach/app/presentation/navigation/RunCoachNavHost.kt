@@ -69,7 +69,9 @@ fun RunCoachNavHost(
         }
         composable(TopLevelDestination.RUNNING.route) {
             RunningScreen(
-                viewModel = viewModel { RunningViewModel(container.workoutRepository) },
+                viewModel = viewModel {
+                    RunningViewModel(container.workoutRepository, container.sessionController)
+                },
                 onOpenPlan = openPlan,
             )
         }
@@ -85,7 +87,13 @@ fun RunCoachNavHost(
         ) { entry ->
             val workoutId = entry.arguments?.getLong(WorkoutIdArg)
             RunningScreen(
-                viewModel = viewModel { RunningViewModel(container.workoutRepository, workoutId) },
+                viewModel = viewModel {
+                    RunningViewModel(
+                        workoutRepository = container.workoutRepository,
+                        sessionController = container.sessionController,
+                        workoutId = workoutId,
+                    )
+                },
                 onOpenPlan = openPlan,
                 // Só remove esta tela, mesmo que o botão receba dois toques seguidos.
                 onBack = { navController.popBackStack(WorkoutRoute, inclusive = true) },

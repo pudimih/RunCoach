@@ -2,7 +2,7 @@
 
 Aplicativo Android de assistência e acompanhamento de treinos de corrida.
 
-**Estado atual:** etapa 03, interface principal e navegação. As cinco áreas leem os dados do Room, mas ainda não há criação de planos, cronômetro nem conexão com IA.
+**Estado atual:** etapa 04, execução de treinos. O treino roda em um serviço em primeiro plano, com voz, vibração e notificação. Ainda não há criação de planos nem conexão com IA.
 
 ## Requisitos
 
@@ -28,7 +28,7 @@ Módulo único `:app`, pacote `com.runcoach.app`:
 - `presentation`: telas, componentes, tema, navegação e ViewModels
 - `domain`: modelos e contratos de repositório, sem dependência do Android
 - `data`: Room, DataStore e implementações dos repositórios
-- `services`: contratos de serviços auxiliares do Android
+- `services`: execução do treino em segundo plano, voz, vibração e notificação
 - `ai`: contrato para provedores de IA
 - `di`: criação manual das dependências
 

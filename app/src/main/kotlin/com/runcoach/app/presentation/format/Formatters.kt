@@ -1,8 +1,10 @@
 package com.runcoach.app.presentation.format
 
+import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.runcoach.app.R
+import com.runcoach.app.domain.model.StepKind
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
@@ -20,6 +22,22 @@ fun LocalDate.toLongText(): String = format(LongDate).replaceFirstChar { it.titl
 
 /** Exemplo: "10/1". */
 fun LocalDate.toDayMonthText(): String = format(DayMonth)
+
+/** Contagem regressiva, como "1:05". Arredonda para cima: só mostra 0:00 quando o tempo acaba. */
+fun Duration.toClockText(): String {
+    val seconds = (inWholeMilliseconds + 999) / 1_000
+    return "%d:%02d".format(AppLocale, seconds / 60, seconds % 60)
+}
+
+@get:StringRes
+val StepKind.label: Int
+    get() = when (this) {
+        StepKind.WARM_UP -> R.string.step_warm_up
+        StepKind.RUN -> R.string.step_run
+        StepKind.WALK -> R.string.step_walk
+        StepKind.REST -> R.string.step_rest
+        StepKind.COOL_DOWN -> R.string.step_cool_down
+    }
 
 /** Exemplo: "S" para segunda-feira. */
 fun DayOfWeek.toNarrowText(): String = getDisplayName(TextStyle.NARROW, AppLocale)

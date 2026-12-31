@@ -1,5 +1,10 @@
 package com.runcoach.app.presentation.running
 
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts.RequestPermission
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -14,11 +19,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.runcoach.app.R
 import com.runcoach.app.domain.model.StepKind
@@ -34,6 +40,7 @@ import com.runcoach.app.presentation.components.SecondaryButton
 import com.runcoach.app.presentation.components.SectionHeader
 import com.runcoach.app.presentation.components.WorkoutHighlightCard
 import com.runcoach.app.presentation.format.durationText
+import com.runcoach.app.presentation.format.label
 import com.runcoach.app.presentation.format.relativeDateText
 import com.runcoach.app.presentation.theme.RunCoachTheme
 import com.runcoach.app.presentation.theme.Spacing
@@ -45,12 +52,44 @@ fun RunningScreen(
     onBack: (() -> Unit)? = null,
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    RunningContent(uiState, onOpenPlan, onBack)
+    when (val state = uiState) {
+        is RunningUiState.Session -> SessionContent(
+            snapshot = state.snapshot,
+            onPause = viewModel::pause,
+            onResume = viewModel::resume,
+            onCancel = viewModel::cancel,
+            onDone = viewModel::dismissCompleted,
+            onBack = onBack,
+        )
+        else -> RunningContent(
+            uiState = state,
+            onStart = rememberStartWithNotifications(viewModel::start),
+            onOpenPlan = onOpenPlan,
+            onBack = onBack,
+        )
+    }
+}
+
+/**
+ * Pede a permissão de notificações no primeiro início (Android 13+). O treino começa mesmo se ela
+ * for negada: o serviço continua funcionando, só sem a notificação visível.
+ */
+@Composable
+private fun rememberStartWithNotifications(onStart: () -> Unit): () -> Unit {
+    val context = LocalContext.current
+    val launcher = rememberLauncherForActivityResult(RequestPermission()) { onStart() }
+    return {
+        val needsPermission = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) !=
+            PackageManager.PERMISSION_GRANTED
+        if (needsPermission) launcher.launch(Manifest.permission.POST_NOTIFICATIONS) else onStart()
+    }
 }
 
 @Composable
 private fun RunningContent(
     uiState: RunningUiState,
+    onStart: () -> Unit,
     onOpenPlan: () -> Unit,
     onBack: (() -> Unit)?,
 ) {
@@ -76,29 +115,24 @@ private fun RunningContent(
                     },
                 )
             }
-            is RunningUiState.Ready -> WorkoutPreparation(uiState.workout)
+            is RunningUiState.Ready -> WorkoutPreparation(uiState.workout, onStart)
+            is RunningUiState.Session -> Unit
         }
     }
 }
 
 @Composable
-private fun WorkoutPreparation(workout: Workout) {
+private fun WorkoutPreparation(workout: Workout, onStart: () -> Unit) {
     WorkoutHighlightCard(workout)
 
-    // O cronômetro entra na próxima etapa; até lá o botão fica visível, mas inativo.
-    PrimaryButton(
-        text = stringResource(R.string.running_start),
-        onClick = {},
-        modifier = Modifier.fillMaxWidth(),
-        enabled = false,
-    )
-    Text(
-        text = stringResource(R.string.running_start_unavailable),
-        modifier = Modifier.fillMaxWidth(),
-        style = MaterialTheme.typography.bodySmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        textAlign = TextAlign.Center,
-    )
+    if (workout.isPending) {
+        PrimaryButton(
+            text = stringResource(R.string.running_start),
+            onClick = onStart,
+            modifier = Modifier.fillMaxWidth(),
+            enabled = workout.steps.isNotEmpty(),
+        )
+    }
 
     if (workout.steps.isNotEmpty()) {
         MetricCard(
@@ -158,16 +192,8 @@ private fun StepRow(step: WorkoutStep) {
     }
 }
 
-private val StepKind.label: Int
-    get() = when (this) {
-        StepKind.WARM_UP -> R.string.step_warm_up
-        StepKind.RUN -> R.string.step_run
-        StepKind.WALK -> R.string.step_walk
-        StepKind.COOL_DOWN -> R.string.step_cool_down
-    }
-
 @Preview(showBackground = true)
 @Composable
 private fun RunningEmptyPreview() {
-    RunCoachTheme { RunningContent(RunningUiState.Empty, onOpenPlan = {}, onBack = null) }
+    RunCoachTheme { RunningContent(RunningUiState.Empty, onStart = {}, onOpenPlan = {}, onBack = null) }
 }

@@ -5,8 +5,10 @@ import com.runcoach.app.domain.model.UserPreferences
 import com.runcoach.app.domain.model.Workout
 import com.runcoach.app.domain.model.WorkoutStep
 import com.runcoach.app.domain.model.WorkoutType
+import com.runcoach.app.domain.repository.SessionRepository
 import com.runcoach.app.domain.repository.UserPreferencesRepository
 import com.runcoach.app.domain.repository.WorkoutRepository
+import com.runcoach.app.domain.session.WorkoutSession
 import java.time.LocalDate
 import kotlin.time.Duration.Companion.minutes
 import kotlinx.coroutines.CoroutineScope
@@ -15,6 +17,7 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -87,4 +90,31 @@ class MainDispatcherRule : TestWatcher() {
 fun <T> CoroutineScope.observe(state: StateFlow<T>): StateFlow<T> {
     launch(UnconfinedTestDispatcher()) { state.collect {} }
     return state
+}
+
+class InMemorySessionRepository(
+    private val workouts: WorkoutRepository,
+) : SessionRepository {
+    var all = emptyList<WorkoutSession>()
+        private set
+
+    override suspend fun findActive(): WorkoutSession? = all.find { it.isActive }
+
+    override suspend fun create(session: WorkoutSession): Long? {
+        if (findActive() != null) return null
+        val id = all.size + 1L
+        all = all + session.copy(id = id)
+        return id
+    }
+
+    override suspend fun update(session: WorkoutSession) {
+        all = all.map { if (it.id == session.id) session else it }
+    }
+
+    override suspend fun complete(session: WorkoutSession) {
+        update(session)
+        workouts.observeWorkout(session.workoutId).first()?.let {
+            workouts.save(it.copy(isCompleted = true))
+        }
+    }
 }
