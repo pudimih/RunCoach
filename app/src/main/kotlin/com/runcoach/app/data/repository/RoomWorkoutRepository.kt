@@ -14,5 +14,8 @@ class RoomWorkoutRepository(private val dao: WorkoutDao) : WorkoutRepository {
         dao.observeBetween(start.toEpochDay(), end.toEpochDay())
             .map { entities -> entities.map { it.toDomain() } }
 
-    override suspend fun save(workout: Workout): Long = dao.insertOrReplace(workout.toEntity())
+    override fun observeWorkout(id: Long): Flow<Workout?> =
+        dao.observeById(id).map { it?.toDomain() }
+
+    override suspend fun save(workout: Workout): Long = dao.save(workout.toEntity())
 }

@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
+import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.runcoach.app.domain.model.UserPreferences
 import com.runcoach.app.domain.repository.UserPreferencesRepository
@@ -14,6 +15,7 @@ import kotlinx.coroutines.flow.map
 
 private val Context.userPreferencesDataStore by preferencesDataStore(name = "user_preferences")
 
+private val DISPLAY_NAME = stringPreferencesKey("display_name")
 private val VOICE_GUIDANCE_ENABLED = booleanPreferencesKey("voice_guidance_enabled")
 
 class DataStoreUserPreferencesRepository(context: Context) : UserPreferencesRepository {
@@ -25,10 +27,18 @@ class DataStoreUserPreferencesRepository(context: Context) : UserPreferencesRepo
         .map { stored ->
             val defaults = UserPreferences()
             UserPreferences(
+                displayName = stored[DISPLAY_NAME],
                 voiceGuidanceEnabled = stored[VOICE_GUIDANCE_ENABLED]
                     ?: defaults.voiceGuidanceEnabled,
             )
         }
+
+    override suspend fun setDisplayName(name: String) {
+        val trimmed = name.trim()
+        dataStore.edit {
+            if (trimmed.isEmpty()) it.remove(DISPLAY_NAME) else it[DISPLAY_NAME] = trimmed
+        }
+    }
 
     override suspend fun setVoiceGuidanceEnabled(enabled: Boolean) {
         dataStore.edit { it[VOICE_GUIDANCE_ENABLED] = enabled }

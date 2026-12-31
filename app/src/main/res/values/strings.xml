@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">RunCoach</string>
+    <string name="loading">Carregando</string>
+    <string name="back">Voltar</string>
+    <string name="save">Salvar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="open_plan">Abrir plano</string>
 
     <string name="nav_home">Início</string>
     <string name="nav_training_plan">Plano</string>
@@ -8,14 +13,92 @@
     <string name="nav_progress">Evolução</string>
     <string name="nav_coach">Coach</string>
 
+    <string name="today">Hoje</string>
+    <string name="tomorrow">Amanhã</string>
+    <string name="duration_hours">%1$d h</string>
+    <string name="duration_hours_minutes">%1$d h %2$02d min</string>
+    <string name="duration_minutes">%1$d min</string>
+    <string name="duration_minutes_seconds">%1$d min %2$02d s</string>
+    <string name="duration_seconds">%1$d s</string>
+
+    <string name="workout_type_run">Corrida</string>
+    <string name="workout_type_walk">Caminhada</string>
+    <string name="workout_type_interval">Intervalado</string>
+    <string name="workout_type_rest">Descanso</string>
+    <string name="workout_completed">Concluído</string>
+    <string name="step_warm_up">Aquecimento</string>
+    <string name="step_run">Corrida</string>
+    <string name="step_walk">Caminhada</string>
+    <string name="step_cool_down">Desaquecimento</string>
+
+    <string name="day_completed">concluído</string>
+    <string name="day_pending">treino agendado</string>
+    <string name="day_empty">sem treino pendente</string>
+
+    <string name="greeting_morning">Bom dia</string>
+    <string name="greeting_afternoon">Boa tarde</string>
+    <string name="greeting_evening">Boa noite</string>
+    <string name="greeting_with_name">%1$s, %2$s</string>
+    <string name="home_edit_name">Editar seu nome</string>
+    <string name="home_name_title">Como podemos chamar você?</string>
+    <string name="home_name_label">Nome</string>
+    <string name="home_empty_title">Crie seu primeiro planejamento</string>
+    <string name="home_empty_description">Com um plano ativo, o treino do dia, a sua semana e a sua evolução aparecem aqui.</string>
     <string name="home_today">Treino de hoje</string>
-    <string name="home_empty">Nenhum treino agendado para hoje.</string>
+    <string name="home_today_empty">Nenhum treino agendado para hoje.</string>
+    <string name="home_start">Iniciar treino</string>
+    <string name="home_week">Sua semana</string>
+    <string name="home_next">Próximo treino</string>
+    <string name="home_week_progress">Evolução da semana</string>
+    <string name="home_week_sessions">Treinos concluídos: %1$d de %2$d</string>
+    <string name="home_week_empty">Nenhum treino previsto para esta semana.</string>
+    <string name="home_week_duration">%1$s em treinos concluídos</string>
 
     <string name="training_plan_title">Plano de treino</string>
-    <string name="running_title">Correr</string>
-    <string name="progress_title">Evolução</string>
-    <string name="coach_title">Coach</string>
-    <string name="feature_unavailable">Esta área ainda não está disponível.</string>
+    <string name="training_plan_empty_title">Nenhum planejamento ainda</string>
+    <string name="training_plan_empty_description">A criação de planos ainda não está disponível. Quando estiver, seus treinos aparecerão aqui, organizados por dia.</string>
+    <string name="training_plan_week">Treinos da semana</string>
+    <string name="training_plan_day_empty">Nenhum treino neste dia.</string>
+    <string name="training_plan_prepare">Preparar treino</string>
 
-    <string name="loading">Carregando</string>
+    <string name="running_title">Correr</string>
+    <string name="running_empty_title">Nenhum treino pendente</string>
+    <string name="running_empty_description">Seu próximo treino planejado aparecerá aqui, com duração e etapas.</string>
+    <string name="running_duration">Duração total</string>
+    <string name="running_intervals">Intervalos</string>
+    <string name="running_steps">Etapas</string>
+    <string name="running_steps_empty">Este treino não tem etapas definidas.</string>
+    <string name="running_start">Iniciar corrida</string>
+    <string name="running_start_unavailable">O cronômetro ainda não está disponível.</string>
+
+    <string name="progress_title">Evolução</string>
+    <string name="progress_empty_title">Sua evolução começa no primeiro treino</string>
+    <string name="progress_empty_description">Conclua um treino para acompanhar tempo, frequência e progresso.</string>
+    <string name="progress_total_workouts">Treinos concluídos</string>
+    <string name="progress_total_duration">Tempo acumulado</string>
+    <string name="progress_duration_note">O tempo considera a duração prevista dos treinos concluídos.</string>
+    <string name="progress_frequency">Frequência semanal</string>
+    <plurals name="progress_active_days">
+        <item quantity="one">%1$d dia ativo nesta semana</item>
+        <item quantity="many">%1$d dias ativos nesta semana</item>
+        <item quantity="other">%1$d dias ativos nesta semana</item>
+    </plurals>
+    <string name="progress_chart">Tempo por semana</string>
+    <string name="progress_chart_empty">Nenhum treino concluído nas últimas 8 semanas.</string>
+    <string name="progress_chart_week">Semana de %1$s</string>
+    <string name="progress_chart_bar">Semana de %1$s: %2$s</string>
+    <string name="progress_recent">Atividades recentes</string>
+
+    <string name="coach_title">Coach</string>
+    <string name="coach_subtitle">Seu assistente de treino</string>
+    <string name="coach_offline">Em breve</string>
+    <string name="coach_intro_title">Sobre o que vamos conversar?</string>
+    <string name="coach_intro_description">Escolha uma sugestão ou escreva sua pergunta.</string>
+    <string name="coach_suggestion_start">Como começar a correr do zero?</string>
+    <string name="coach_suggestion_pace">Como sei se estou correndo rápido demais?</string>
+    <string name="coach_suggestion_rest">Por que os dias de descanso importam?</string>
+    <string name="coach_input">Escreva sua pergunta</string>
+    <string name="coach_send">Enviar</string>
+    <string name="coach_typing">O Coach está respondendo</string>
+    <string name="coach_unavailable">O Coach ainda não está conectado, por isso sua mensagem não foi enviada nem será respondida.</string>
 </resources>

@@ -2,7 +2,7 @@
 
 Aplicativo Android de assistência e acompanhamento de treinos de corrida.
 
-**Estado atual:** etapa 02, design system. As áreas Plano, Correr, Evolução e Coach existem só como destinos de navegação.
+**Estado atual:** etapa 03, interface principal e navegação. As cinco áreas leem os dados do Room, mas ainda não há criação de planos, cronômetro nem conexão com IA.
 
 ## Requisitos
 
