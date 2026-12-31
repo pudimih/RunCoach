@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">RunCoach</string>
+
+    <string name="nav_home">Início</string>
+    <string name="nav_training_plan">Plano</string>
+    <string name="nav_running">Correr</string>
+    <string name="nav_progress">Evolução</string>
+    <string name="nav_coach">Coach</string>
+
+    <string name="home_today">Treino de hoje</string>
+    <string name="home_empty">Nenhum treino agendado para hoje.</string>
+
+    <string name="training_plan_title">Plano de treino</string>
+    <string name="running_title">Correr</string>
+    <string name="progress_title">Evolução</string>
+    <string name="coach_title">Coach</string>
+    <string name="feature_unavailable">Esta área ainda não está disponível.</string>
+</resources>
